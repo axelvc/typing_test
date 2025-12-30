@@ -1,10 +1,10 @@
 /* eslint-disable react/no-array-index-key */
-import React, { useEffect, useState, useRef, useMemo } from 'react'
+import { useEffect, useState, useRef, useMemo } from 'react'
 import useText from 'hooks/useText'
 import useTimer from 'hooks/useTimer'
 
-import { ReactComponent as LockIcon } from 'static/icons/LockIcon.svg'
-import { ReactComponent as ResetIcon } from 'static/icons/ResetIcon.svg'
+import LockIcon from 'static/icons/LockIcon.svg?react'
+import ResetIcon from 'static/icons/ResetIcon.svg?react'
 import * as S from './Challenge.style'
 
 function getHumanTime(time: number): string {
@@ -104,7 +104,7 @@ export default function Challenge() {
     text.type(val)
   }
 
-  function handleBackspace(ev: React.KeyboardEvent) {
+  function handleBackspace(ev: KeyboardEvent) {
     if (ev.key !== 'Backspace' || currentInput !== '' || !inputIdx) return
 
     const topLimit = wordBoxes.current[inputIdx - 1].offsetTop
@@ -213,7 +213,7 @@ export default function Challenge() {
           onFocus={() => setTextFoucused(true)}
           onBlur={() => setTextFoucused(false)}
           onChange={ev => handleType(ev.target.value)}
-          onKeyDown={ev => handleBackspace(ev)}
+          onKeyDown={ev => handleBackspace(ev.nativeEvent)}
         />
 
         <S.Instructions show={!textFocused} data-testid="challengeInstructions">

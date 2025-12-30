@@ -36,7 +36,7 @@ export default create<State>(set => ({
         let error = false
 
         if (value.length > inputLength) {
-          for (let i = inputLength; i < value.length; i +=1) {
+          for (let i = inputLength; i < value.length; i += 1) {
             const inputChar = value[i]
             const char = s.words[inputIdx][i]
 

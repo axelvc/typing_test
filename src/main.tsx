@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
-import { render } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import GlobalStyles from './globalStyles'
 import App from './App'
 
-render(
+const root = createRoot(document.getElementById('root') as HTMLElement)
+root.render(
   <StrictMode>
     <GlobalStyles />
     <App />
   </StrictMode>,
-  document.getElementById('root'),
 )

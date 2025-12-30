@@ -1,6 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable import/prefer-default-export */
-import { act } from 'react-dom/test-utils'
+import { act } from 'react'
 import { vi } from 'vitest'
 
 const { create: actualCreate } = await vi.importActual('zustand')
