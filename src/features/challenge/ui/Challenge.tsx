@@ -1,7 +1,7 @@
 /* eslint-disable react/no-array-index-key */
 import { useEffect, useState, useRef, useMemo } from 'react'
-import useText from 'hooks/useText'
-import useTimer from 'hooks/useTimer'
+import useText from 'features/challenge/model/useText'
+import useTimer from 'features/challenge/model/useTimer'
 
 import LockIcon from 'static/icons/LockIcon.svg?react'
 import ResetIcon from 'static/icons/ResetIcon.svg?react'

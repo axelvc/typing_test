@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import ButtonBase from 'components/Button'
+import ButtonBase from 'shared/ui/Button'
 
 export const Header = styled.header`
   display: flex;

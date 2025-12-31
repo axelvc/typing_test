@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import useText from 'hooks/useText'
+import useText from 'features/challenge/model/useText'
 import Challenge from './Challenge'
 
 let user: ReturnType<typeof userEvent.setup>

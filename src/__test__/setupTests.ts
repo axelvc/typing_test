@@ -1,5 +1,5 @@
 /* eslint-disable import/prefer-default-export */
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 import 'jest-styled-components'
 import { vi } from 'vitest'
 import '../__mocks__/zustand'

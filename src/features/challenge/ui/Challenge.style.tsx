@@ -1,6 +1,6 @@
 import styled, { css } from 'styled-components'
-import Button from 'components/Button'
-import Box from 'components/Box'
+import Button from 'shared/ui/Button'
+import Box from 'shared/ui/Box'
 
 export const Container = styled.section`
   display: grid;

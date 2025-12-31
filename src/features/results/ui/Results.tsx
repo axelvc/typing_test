@@ -1,5 +1,5 @@
-import useText from 'hooks/useText'
-import useTimer from 'hooks/useTimer'
+import useText from 'features/challenge/model/useText'
+import useTimer from 'features/challenge/model/useTimer'
 
 import ResetIcon from 'static/icons/ResetIcon.svg?react'
 import * as S from './Results.style'

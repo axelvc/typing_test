@@ -1,8 +1,8 @@
-import useTimer from 'hooks/useTimer'
+import useTimer from 'features/challenge/model/useTimer'
 
-import Header from 'components/Header/Header'
-import Challenge from 'views/Challenge/Challenge'
-import Results from 'views/Results/Results'
+import Header from 'shared/ui/Header/Header'
+import Challenge from 'features/challenge/ui/Challenge'
+import Results from 'features/results/ui/Results'
 
 export default function App() {
   const timeEnd = useTimer(s => s.leftTime === 0)
