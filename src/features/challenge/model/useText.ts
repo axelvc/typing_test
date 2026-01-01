@@ -3,6 +3,9 @@ import { produce } from 'immer'
 import * as audio from 'services/clickAudioService'
 import getRandomWords from 'services/wordService'
 import { create } from 'zustand'
+import useTimer from './useTimer'
+
+const REMAINING_WORDS_LIMIT = 10
 
 interface State {
   wrongs: Record<number, boolean>[]
@@ -21,11 +24,19 @@ export default create<State>(set => ({
   type: value =>
     set(
       produce(s => {
+        if (s.inputs.length === 1 && s.inputs[0] === '' && value !== '' && useTimer.getState().timerId === 0) {
+          useTimer.getState().start()
+        }
+
         if (value.endsWith(' ')) {
           if (value.length > 1) {
             s.inputs.push('')
             s.wrongs.push({})
             audio.space()
+
+            if (s.words.length - s.inputs.length < REMAINING_WORDS_LIMIT) {
+              s.words.push(...getRandomWords())
+            }
           }
 
           return

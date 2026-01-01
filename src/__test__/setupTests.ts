@@ -5,6 +5,7 @@ import { vi } from 'vitest'
 import '../__mocks__/zustand'
 
 global.HTMLAudioElement.prototype.play = vi.fn()
+global.Element.prototype.scrollTo = vi.fn()
 
 const localStorageMock = (function () {
   let store: Record<string, string> = {}

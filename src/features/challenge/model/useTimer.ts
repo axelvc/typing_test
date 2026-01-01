@@ -21,27 +21,34 @@ function setLocalTime(time: number) {
   localStorage.setItem(STORAGE_KEY, time.toString())
 }
 
-export default create<State>(set => ({
+export default create<State>((set, get) => ({
   timerId: 0,
   leftTime: getLocalTime(),
   totalTime: getLocalTime(),
   start: () => {
-    const id = window.setInterval(() => {
-      set(s => {
-        if (s.leftTime === 1) clearInterval(id)
+    if (get().timerId !== 0) return
 
-        return { leftTime: s.leftTime - 1 }
-      })
+    const id = window.setInterval(() => {
+      const { leftTime } = get()
+
+      if (leftTime <= 1) {
+        clearInterval(id)
+        set({ timerId: 0, leftTime: 0 })
+        return
+      }
+
+      set({ leftTime: leftTime - 1 })
     }, 1000)
 
     set({ timerId: id })
   },
-  reset: time =>
-    set(s => {
-      if (time) setLocalTime(time)
-      clearInterval(s.timerId)
+  reset: time => {
+    const { timerId, totalTime: currentTotalTime } = get()
 
-      const totalTime = time || s.totalTime
-      return { timerId: 0, leftTime: totalTime, totalTime }
-    }),
+    clearInterval(timerId)
+    if (time) setLocalTime(time)
+
+    const totalTime = time || currentTotalTime
+    set({ timerId: 0, leftTime: totalTime, totalTime })
+  },
 }))

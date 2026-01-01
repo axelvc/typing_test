@@ -11,6 +11,7 @@ export const Container = styled.section`
 export const TextBox = styled.div`
   position: relative;
   transition: 200ms ease-out;
+  font-size: 3rem;
 `
 
 export const Input = styled.input`
@@ -50,9 +51,8 @@ export const Caret = styled.div<{ show?: boolean }>`
 
 export const Text = styled.p<{ blur?: boolean }>`
   --lines-to-shown: 3;
-  --font-size: 3rem;
   --gap: 1ex;
-  --line-height: calc(var(--font-size) * 1.3);
+  --line-height: calc(1em * 1.3);
   --max-height: calc(var(--line-height) * var(--lines-to-shown) + var(--gap) * (var(--lines-to-shown) - 1));
 
   display: flex;
@@ -61,7 +61,6 @@ export const Text = styled.p<{ blur?: boolean }>`
   max-height: var(--max-height);
   overflow: hidden;
   color: var(--color-fg-alt);
-  font-size: var(--font-size);
   line-height: var(--line-height);
   user-select: none;
   transition: inherit;
@@ -127,7 +126,7 @@ export const TimerLine = styled.div<{ duration?: number }>`
       p.duration &&
       css`
         transition: ${p.duration}s linear;
-        transform: translateX(-100%);
+        transform: scaleX(0);
       `}
   }
 `
