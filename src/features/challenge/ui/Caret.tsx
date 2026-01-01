@@ -1,7 +1,7 @@
 import { RefObject, useEffect, useRef } from 'react'
-import * as S from './Challenge.style'
 import useText from '../model/useText'
 import useFocus from '../model/useFocus'
+import { cn } from 'shared/utils'
 
 interface CaretProps {
   textRef: RefObject<HTMLElement | null>
@@ -51,5 +51,27 @@ export function Caret({ textRef, wordsRef }: CaretProps) {
     }
   }, [textRef, wordsRef, currentInput, inputIdx])
 
-  return <S.Caret ref={ref} show={focused} data-testid="challengeCaret" />
+  useEffect(() => {
+    const text = textRef.current
+    const caret = ref.current
+    if (!text || !caret) return
+
+    const style = window.getComputedStyle(text)
+    const lineHeight = style.getPropertyValue('line-height')
+
+    caret.style.lineHeight = lineHeight
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      data-testid="challengeCaret"
+      className={cn(
+        'absolute top-0 left-0 bg-fg rounded transition-transform duration-100 ease-out',
+        focused ? 'opacity-20' : 'opacity-0',
+      )}
+    >
+      &nbsp;
+    </div>
+  )
 }

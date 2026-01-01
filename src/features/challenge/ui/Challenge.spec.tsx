@@ -48,14 +48,14 @@ describe('Challenge component', () => {
         const chars = screen.getAllByTestId('challengeChar')
 
         await user.keyboard(chars[0].textContent!)
-        expect(chars[0]).toHaveStyleRule('color', 'var(--color-main)')
+        expect(chars[0]).toHaveClass('text-main')
       })
 
       it('should have incorrect styles', async () => {
         const chars = screen.getAllByTestId('challengeChar')
 
         await user.keyboard(chars[1].textContent!)
-        expect(chars[0]).toHaveStyleRule('color', 'var(--color-error)')
+        expect(chars[0]).toHaveClass('text-error')
       })
 
       it('should have fixed styles', async () => {
@@ -65,13 +65,13 @@ describe('Challenge component', () => {
         await user.keyboard('{Backspace}')
         await user.keyboard(chars[0].textContent!)
 
-        expect(chars[0]).toHaveStyleRule('color', 'var(--color-fixed)')
+        expect(chars[0]).toHaveClass('text-fixed')
       })
 
       it('should have current styles', () => {
         const chars = screen.getAllByTestId('challengeChar')
 
-        expect(chars[0]).toHaveStyleRule('color', 'var(--color-fg)')
+        expect(chars[0]).toHaveClass('text-fg')
       })
 
       it('should have missed styles', async () => {
@@ -82,8 +82,8 @@ describe('Challenge component', () => {
         await user.keyboard(' ')
 
         chars.slice(1, word.length).forEach(char => {
-          expect(char).toHaveStyleRule('text-decoration', 'underline var(--color-error)')
-          expect(char).toHaveStyleRule('text-underline-offset', '35%')
+          expect(char).toHaveClass('underline')
+          expect(char).toHaveClass('decoration-error')
         })
       })
 
@@ -96,9 +96,9 @@ describe('Challenge component', () => {
 
         const chars = screen.getAllByTestId('challengeChar')
         chars.slice(word.length, extra.length).forEach(char => {
-          expect(char).toHaveStyleRule('color', 'var(--color-error)')
-          expect(char).toHaveStyleRule('opacity', '0.5')
-          expect(char).toHaveStyleRule('text-decoration', 'line-through')
+          expect(char).toHaveClass('text-error')
+          expect(char).toHaveClass('opacity-50')
+          expect(char).toHaveClass('line-through')
         })
       })
     })

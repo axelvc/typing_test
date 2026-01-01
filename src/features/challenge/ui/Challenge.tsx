@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import { useEvent } from 'react-use'
 
-import * as S from './Challenge.style'
 import useFocus from '../model/useFocus'
 import { Caret } from './Caret'
 import { Details } from './Details'
 import { Text } from './Text'
 import { Input } from './Input'
+import { cn } from 'shared/utils'
 
 export default function Challenge() {
   const { focused, setFocus } = useFocus()
@@ -26,16 +26,22 @@ export default function Challenge() {
   useEvent('focus', () => setFocus(true), window)
 
   return (
-    <S.Container>
-      <S.TextBox onClick={() => setFocus(true)}>
+    <section className="grid gap-8">
+      <div className="relative text-[48px]" onClick={() => setFocus(true)}>
         <Input textRef={textBox} wordsRef={wordBoxes} />
         <Caret textRef={textBox} wordsRef={wordBoxes} />
         <Text textRef={textBox} wordsRef={wordBoxes} />
-        <S.Instructions show={!focused} data-testid="challengeInstructions">
+        <p
+          data-testid="challengeInstructions"
+          className={cn(
+            'absolute inset-0 grid place-items-center font-medium text-xl transition-opacity',
+            focused ? 'opacity-0' : 'opacity-100 delay-1000',
+          )}
+        >
           Click here or type any key to focus the text
-        </S.Instructions>
-      </S.TextBox>
+        </p>
+      </div>
       <Details />
-    </S.Container>
+    </section>
   )
 }

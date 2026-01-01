@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import useText from '../model/useText'
-import * as S from './Challenge.style'
 import useFocus from '../model/useFocus'
 
 const BACKSPACE_KEY = 'Backspace'
@@ -55,8 +54,9 @@ export function Input({ textRef, wordsRef }: InputProps) {
   }
 
   return (
-    <S.Input
+    <input
       type="text"
+      className="absolute opacity-0"
       data-testid="challengeInput"
       autoFocus
       autoComplete="off"

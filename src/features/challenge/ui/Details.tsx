@@ -1,10 +1,10 @@
 import LockIcon from 'static/icons/LockIcon.svg?react'
 import ResetIcon from 'static/icons/ResetIcon.svg?react'
-import * as S from './Challenge.style'
 import useTimer from '../model/useTimer'
 import useCapsLock from '../hooks/useCapsLock'
 import useText from '../model/useText'
 import useFocus from '../model/useFocus'
+import { cn } from 'shared/utils'
 
 export function Details() {
   const { setFocus } = useFocus()
@@ -21,23 +21,39 @@ export function Details() {
   return (
     <>
       <Timeline />
-      <S.Details>
+      <div className="grid gap-2 grid-cols-3 text-2xl font-medium">
         <TimeLeft />
-        <S.ResetButton title="reset" onClick={handleReset}>
+        <button type="button" title="reset" onClick={handleReset} className="button justify-self-center aspect-square">
           <ResetIcon className="icon" />
-        </S.ResetButton>
-        <S.CapsBox show={capsLock}>
+        </button>
+        <div
+          className={cn(
+            'box flex gap-4 items-center justify-self-end border-error! text-error',
+            'transition-opacity duration-100',
+            capsLock ? 'opacity-100' : 'opacity-0',
+          )}
+        >
           CAPS LOCK
           <LockIcon className="icon" />
-        </S.CapsBox>
-      </S.Details>
+        </div>
+      </div>
     </>
   )
 }
 
 const Timeline = () => {
   const totalTime = useTimer(s => (s.timerId && s.totalTime) || 0)
-  return <S.TimerLine duration={totalTime} />
+  return (
+    <div className="w-full h-1 bg-bg-alt rounded">
+      <div
+        className="h-full bg-main rounded origin-left"
+        style={{
+          transition: totalTime ? `${totalTime}s linear` : 'none',
+          transform: totalTime ? 'scaleX(0)' : 'scaleX(1)',
+        }}
+      />
+    </div>
+  )
 }
 
 function TimeLeft() {
@@ -49,8 +65,8 @@ function TimeLeft() {
   const pad = (s: number) => s.toString().padStart(2, '0')
 
   return (
-    <S.DetailBox>
+    <div className="box justify-self-start">
       {pad(mins)}:{pad(secs)}
-    </S.DetailBox>
+    </div>
   )
 }

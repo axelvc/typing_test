@@ -1,8 +1,8 @@
 import useTimer from 'features/challenge/model/useTimer'
 import useText from 'features/challenge/model/useText'
 
-import * as S from './Header.style'
 import useFocus from 'features/challenge/model/useFocus'
+import { cn } from 'shared/utils'
 
 const TIMES = [
   [15, '15s'],
@@ -24,12 +24,21 @@ export default function Header() {
   }
 
   return (
-    <S.Header>
-      {TIMES.map(([time, name]) => (
-        <S.Button key={time} aria-pressed={timePicked === time} onClick={() => handleClick(time)}>
-          {name}
-        </S.Button>
-      ))}
-    </S.Header>
+    <header className="absolute top-8 flex gap-2 justify-center">
+      {TIMES.map(([time, name]) => {
+        const isPicked = timePicked === time
+        return (
+          <button
+            key={time}
+            type="button"
+            aria-pressed={isPicked}
+            onClick={() => handleClick(time)}
+            className={cn('button', isPicked && 'text-main')}
+          >
+            {name}
+          </button>
+        )
+      })}
+    </header>
   )
 }

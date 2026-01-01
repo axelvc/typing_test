@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+:root {
+  --color-fg: #ebf0f5;
+  --color-fg-alt: #414462;
+  --color-bg: #0c0d11;
+  --color-bg-alt: #171a26;
+  --color-main: #85e0ab;
+  --color-error: #f65555;
+  --color-fixed: #ffc34c;
+}
+
+@theme {
+  --color-fg: var(--color-fg);
+  --color-fg-alt: var(--color-fg-alt);
+  --color-bg: var(--color-bg);
+  --color-bg-alt: var(--color-bg-alt);
+  --color-main: var(--color-main);
+  --color-error: var(--color-error);
+  --color-fixed: var(--color-fixed);
+
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@layer base {
+  * {
+    letter-spacing: 0.05em;
+  }
+
+  ::selection {
+    color: var(--selection-fg, var(--color-bg));
+    background: var(--selection-bg, var(--color-main));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-alt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-fg-alt);
+
+    &:hover {
+      background: var(--color-fg);
+    }
+  }
+
+  :focus-visible {
+    @apply outline-current outline-solid outline-2;
+  }
+}
+
+@layer components {
+  .button {
+    @apply py-2 px-4 cursor-pointer select-none box-border transition-colors grid place-items-center;
+    @apply rounded border border-transparent;
+    @apply font-medium text-fg-alt;
+
+    &:hover {
+      @apply text-fg;
+    }
+
+    &:hover,
+    &:active {
+      @apply bg-bg-alt;
+    }
+
+    &:focus-visible,
+    &:active {
+      @apply text-main;
+    }
+  }
+
+  .box {
+    @apply py-4 px-8 rounded border-3 border-bg-alt box-border;
+  }
+
+  .icon {
+    @apply text-xl shrink-0;
+  }
+}
+
+body {
+  @apply text-fg bg-bg font-mono;
+}
+
+#root {
+  @apply grid place-items-center m-auto p-8 min-h-screen max-w-5xl box-border;
+}

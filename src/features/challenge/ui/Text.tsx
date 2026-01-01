@@ -1,9 +1,9 @@
 import { ForwardedRef, memo, RefObject, useEffect, useMemo } from 'react'
-import * as S from './Challenge.style'
 import useText from '../model/useText'
 import useFocus from '../model/useFocus'
 import useTimer from '../model/useTimer'
 import { useShallow } from 'zustand/shallow'
+import { cn } from 'shared/utils'
 
 interface TextProps {
   textRef: RefObject<HTMLParagraphElement | null>
@@ -49,7 +49,15 @@ export function Text({ textRef, wordsRef }: TextProps) {
   )
 
   return (
-    <S.Text blur={!focused} data-testid="challengeText" ref={textRef}>
+    <p
+      ref={textRef}
+      data-testid="challengeText"
+      className={cn(
+        'flex flex-wrap overflow-hidden text-fg-alt select-none transition leading-tight',
+        !focused && 'blur-xs opacity-50 delay-1000',
+      )}
+      style={{ maxHeight: 'calc(1lh * 3 + 1ex * 2)', gap: '1ex 1ch' }}
+    >
       {text.words.map((_, wi) => (
         <Word
           key={wi}
@@ -61,7 +69,7 @@ export function Text({ textRef, wordsRef }: TextProps) {
           wrongs={text.wrongs[wi]}
         />
       ))}
-    </S.Text>
+    </p>
   )
 }
 
@@ -74,8 +82,19 @@ interface WordProps {
   wrongs: Record<number, boolean>
 }
 
+const charClasses = {
+  current: 'text-fg transition-colors duration-50 delay-50 ease-out',
+  correct: 'text-main',
+  incorrect: 'text-error',
+  fixed: 'text-fixed',
+  extra: 'text-error opacity-50 line-through',
+  missed: 'underline decoration-error underline-offset-[35%]',
+} as const
+
+export type CharType = keyof typeof charClasses
+
 const Word = memo(({ input, isCurrent, isPrev, ref, word, wrongs }: WordProps) => {
-  function getType(char: string, i: number): S.CharType {
+  function getType(char: string, i: number): CharType | undefined {
     if (isPrev) return
 
     if (isCurrent) {
@@ -111,9 +130,9 @@ const Word = memo(({ input, isCurrent, isPrev, ref, word, wrongs }: WordProps) =
   return (
     <span ref={ref}>
       {chars.map(({ char, type }, ci) => (
-        <S.Char key={ci} type={type} data-testid="challengeChar">
+        <span key={ci} data-testid="challengeChar" className={cn('whitespace-pre-wrap', type && charClasses[type])}>
           {char}
-        </S.Char>
+        </span>
       ))}
     </span>
   )

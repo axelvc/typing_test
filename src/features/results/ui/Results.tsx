@@ -1,8 +1,8 @@
 import useText from 'features/challenge/model/useText'
 import useTimer from 'features/challenge/model/useTimer'
+import { cn } from 'shared/utils'
 
 import ResetIcon from 'static/icons/ResetIcon.svg?react'
-import * as S from './Results.style'
 
 export default function Results() {
   const text = useText()
@@ -50,42 +50,36 @@ export default function Results() {
     timer.reset()
   }
 
-  return (
-    <S.Container>
-      <S.Results>
-        <S.Box>
-          <span>WPM</span>
-          {wpm}
-        </S.Box>
-        <S.Box>
-          <span>ACC</span>
-          {acc}%
-        </S.Box>
-        <S.Box>
-          <span>Correct</span>
-          {correct}
-        </S.Box>
-        <S.Box>
-          <span>Incorrect</span>
-          {incorrect}
-        </S.Box>
-        <S.Box>
-          <span>Fixed</span>
-          {fixed}
-        </S.Box>
-        <S.Box>
-          <span>Extra</span>
-          {extra}
-        </S.Box>
-        <S.Box>
-          <span>Missed</span>
-          {missed}
-        </S.Box>
-      </S.Results>
+  const stats = [
+    { label: 'WPM', value: wpm },
+    { label: 'ACC', value: acc },
+    { label: 'Correct', value: correct },
+    { label: 'Incorrect', value: incorrect },
+    { label: 'Fixed', value: fixed },
+    { label: 'Extra', value: extra },
+    { label: 'Missed', value: missed },
+  ] as const
 
-      <S.Button onClick={() => handleReset()}>
+  return (
+    <section className="grid gap-8 justify-items-center">
+      <div className="grid gap-8 grid-cols-10">
+        {stats.map(({ label, value }, i) => (
+          <div
+            key={label}
+            className={cn(
+              'flex flex-col justify-center items-center gap-2 p-4 rounded box-border border-4 border-bg-alt',
+              i > 1 ? 'col-span-2 text-3xl aspect-square' : 'col-span-5 text-5xl aspect-3/1',
+            )}
+          >
+            <span className="text-fg-alt text-[0.5em] font-medium">{label}</span>
+            {value}
+          </div>
+        ))}
+      </div>
+
+      <button type="button" onClick={() => handleReset()} className="button w-17 aspect-square">
         <ResetIcon className="icon" />
-      </S.Button>
-    </S.Container>
+      </button>
+    </section>
   )
 }
